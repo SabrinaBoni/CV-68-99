@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Sabrina Boni</title>
+    <link rel="icon" href="https://i.fbcd.co/products/original/sb-letter-hexagon-logo-designs-2-e668b8e921fa4ff58c5b17f54a613cce097ce96b34862ad9bf15c279ff3038d9.jpg" type="image/webp">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+    /* Stili per i link */
+    a {
+        color: #2563eb;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+    /* Stili per i bottoni con animazione */
+    .btn-animate:hover {
+        color: white !important;
+    }
+    .btn-animate {
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        transform: translateY(0);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .btn-animate:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+    }
+    .btn-animate:active {
+        transform: translateY(1px);
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Stili per la modalità scura */
+    body.dark {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+    body.dark .container {
+        background-color: #1e1e1e;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
+    }
+    body.dark .bg-blue-700 { background-color: #0d47a1; }
+    body.dark .text-white { color: #e0e0e0; }
+    body.dark .bg-blue-600 { background-color: #1976d2; }
+    body.dark .hover\:bg-blue-700:hover { background-color: #1565c0; }
+    body.dark .text-blue-600 { color: #64b5f6; }
+    body.dark .text-gray-600 { color: #bdbdbd; }
+    body.dark .text-blue-700 { color: #64b5f6; }
+    body.dark .border-blue-700 { border-color: #64b5f6; }
+    body.dark .bg-blue-50 { background-color: #263238; color: #e0e0e0; }
+    body.dark .text-blue-500 { color: #64b5f6; }
+    body.dark .dot { background-color: #616161; }
+    body.dark .dot.filled { background-color: #64b5f6; }
+    body.dark .text-gray-800 { color: #e0e0e0; }
+
+    /* ========== STILI OTTIMIZZATI PER LA STAMPA ========== */
+    @media print {
+        /* Reset base per la stampa */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Configurazione pagina A4 */
+        @page {
+            size: A4;
+            margin: 10mm 15mm; /* Margini ridotti per più spazio */
+        }
+        
+        /* Body e HTML */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-size: 11pt; /* Font ridotto per più contenuto */
+            line-height: 1.4;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            background: white !important;
+        }
+        
+        /* Container principale */
+        .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            page-break-inside: avoid;
+        }
+        
+        /* Nascondi elementi non stampabili */
+        .no-print, 
+        .page-break, /* RIMUOVE LE INTERRUZIONI DI PAGINA VUOTE */
+        button {
+            display: none !important;
+        }
+        
+        /* Header di stampa ottimizzato */
+        .hidden.print\\:block {
+            display: block !important;
+            margin-bottom: 15px !important;
+            page-break-inside: avoid;
+        }
+        
+        /* Contenuto principale */
+        #cv {
+            padding: 10px !important;
+        }
+        
+        /* Titoli sezioni */
+        h2 {
+            font-size: 16pt !important;
+            margin-top: 15px !important;
+            margin-bottom: 10px !important;
+            page-break-after: avoid;
+            page-break-inside: avoid;
+        }
+        
+        h3 {
+            font-size: 13pt !important;
+            margin-bottom: 5px !important;
+            page-break-after: avoid;
+        }
+        
+        /* Liste */
+        ul {
+            margin-left: 15px !important;
+            margin-bottom: 8px !important;
+        }
+        
+        li {
+            margin-bottom: 2px !important;
+        }
+        
+        /* Sezioni di lavoro */
+        .mb-6 {
+            margin-bottom: 12px !important;
+            page-break-inside: avoid;
+        }
+        
+        .mb-8 {
+            margin-bottom: 15px !important;
+        }
+        
+        /* Evita rotture nelle sezioni importanti */
+        .avoid-break {
+            page-break-inside: avoid !important;
+        }
+        
+        /* Grid e layout */
+        .grid {
+            display: block !important;
+        }
+        
+        .grid > div {
+            margin-bottom: 10px !important;
+        }
+        
+        /* Footer */
+        .bg-blue-700:last-child {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 5px !important;
+            font-size: 9pt !important;
+            page-break-inside: avoid;
+        }
+        
+        /* Immagine profilo - OTTIMIZZATA PER STAMPA */
+        .print\:block .w-28.h-28 {
+            width: 80px !important;
+            height: 80px !important;
+            position: relative !important;
+            overflow: hidden !important;
+            border-radius: 50% !important;
+            flex-shrink: 0 !important;
+        }
+        .print\:block .w-28.h-28 img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center center !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            filter: none !important;
+            -webkit-filter: none !important;
+            max-width: none !important;
+            max-height: none !important;
+        }
+        /* Fix aggiuntivo per tutti i contenitori immagine */
+        .rounded-full {
+            border-radius: 50% !important;
+            overflow: hidden !important;
+        }
+        .rounded-full img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center !important;
+        }
+        
+        /* Colori e stili in bianco e nero */
+        body *:not(img) {
+            background-color: white !important;
+            color: black !important;
+        }
+        
+        .border-blue-700 {
+            border-color: #333 !important;
+        }
+        
+        .bg-blue-50 {
+            background-color: #f5f5f5 !important;
+            border: 1px solid #ddd !important;
+        }
+        
+        /* Link */
+        a {
+            color: black !important;
+            text-decoration: none !important;
+        }
+        
+        /* Box competenze */
+        .bg-blue-50.p-6 {
+            padding: 10px !important;
+            margin: 10px 0 !important;
+        }
+        
+        /* Riduzione spazi */
+        .space-y-1 > * {
+            margin-bottom: 2px !important;
+        }
+        
+        .p-4, .p-6 {
+            padding: 8px !important;
+        }
+        
+        /* Gestione interruzioni di pagina intelligente */
+        h2:not(:first-child) {
+            page-break-before: auto;
+        }
+        
+        /* Rimuovi padding/margini eccessivi */
+        .pt-4 {
+            padding-top: 0 !important;
+        }
+        
+        .pb-2 {
+            padding-bottom: 5px !important;
+        }
+    }
+    
+    /* Stili per la barra di progresso */
+    .progress-bar { height: 8px; background-color: #e5e7eb; border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; background-color: #3b82f6; }
+    /* Stili per le competenze linguistiche */
+    .language-skill { display: flex; align-items: center; margin-bottom: 8px; }
+    .skill-dots { display: flex; margin-left: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 4px; background-color: #e5e7eb; }
+    .dot.filled { background-color: #3b82f6; }
+</style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 print:bg-white flex flex-col min-h-screen">
+    <div class="container w-full max-w-screen-xl mx-auto bg-white shadow-lg print:shadow-none print-full-width flex flex-col flex-grow">
+        
+        <!-- SCRITTA RICHIESTA IN ALTO A SINISTRA (Visibile Web e Stampa) -->
+        <div class="px-4 pt-4 text-left font-bold text-gray-800 text-sm md:text-base print:px-0 print:pt-0 print:text-black print:mb-2">
+            Iscritta alle liste del collocamento mirato – Legge 68/99
+        </div>
+
+        <!-- Pulsanti di stampa e download -->
+        <div class="no-print text-center py-4 space-y-3">
+            <div class="text-sm text-blue-600 mb-2">Ultimo aggiornamento: <span id="current-date"></span></div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center justify-center text-sm md:text-base btn-animate transition-colors duration-300">
+                    <i class="fas fa-print mr-2"></i> Stampa Curriculum Vitae
+                </button>
+            </div>
+        </div>
+
+        <!-- Header for Screen -->
+        <div class="print:hidden">
+            <div class="bg-blue-700 text-white p-6">
+                <div class="flex flex-col md:flex-row items-center justify-center">
+                     <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-lg mb-4 md:mb-0 md:mr-8">
+                        <img src="https://tomc.odoo.com/web/image/366-25b1b451/Immagine%20WhatsApp%202025-12-02%20ore%2015.22.02_8eb80fd0.webp" alt="Foto Profilo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h1 class="text-3xl md:text-4xl font-bold">SABRINA BONI</h1>
+                        <div class="flex flex-wrap justify-center gap-4 text-lg mt-2">
+                            <div class="flex items-center">
+                                <i class="fas fa-birthday-cake mr-2"></i>
+                                <span>12/01/1967</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-venus mr-2"></i>
+                                <span>Donna</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-flag mr-2"></i>
+                                <span>Italiana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="contact-info" class="flex flex-row flex-wrap items-center justify-center gap-2 p-2">
+                <a href="https://maps.google.com?q=Via+Palazzin,+7+-+37024+Negrar+(VR)" target="_blank"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base transition-colors duration-300 no-underline btn-animate">
+                    <i class="fas fa-home mr-2"></i> Via Palazzin, 7- 37024 Negrar (VR)
+                </a>
+                <a href="tel:+393487632008"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base whitespace-nowrap transition-colors duration-300 no-underline btn-animate">
+                    <i class="fas fa-phone-alt mr-2"></i> +39 3487632008
+                </a>
+                 <a href="https://wa.me/393487632008" target="_blank"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base whitespace-nowrap transition-colors duration-300 no-underline btn-animate no-print">
+                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                </a>
+                <a href="mailto:sboni1967@gmail.com" target="_blank"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base whitespace-nowrap transition-colors duration-300 no-underline btn-animate">
+                    <i class="fas fa-envelope mr-2"></i> sboni1967@gmail.com
+                </a>
+            </div>
+        </div>
+
+        <!-- Header for Print -->
+        <div class="hidden print:block mb-4">
+            <h2 class="text-center text-2xl font-bold mb-4">Curriculum Vitae</h2>
+            <div class="p-4 border-y-2 border-gray-300">
+                <div class="flex justify-between items-center">
+                    <!-- Left: Name & Photo -->
+                    <div class="flex items-center">
+                        <div class="w-28 h-28 rounded-full border-2 border-gray-300 mr-4 overflow-hidden print-photo-container" style="position: relative; width: 80px; height: 80px;">
+                            <img src="https://tomc.odoo.com/web/image/366-25b1b451/Immagine%20WhatsApp%202025-12-02%20ore%2015.22.02_8eb80fd0.webp"
+                                 alt="Foto Profilo"
+                                 class="print-photo"
+                                 style="position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        </div>
+                        <div>
+                            <h1 class="text-3xl font-bold">SABRINA BONI</h1>
+                            <div class="text-base flex gap-4 mt-1">
+                                <span>12/01/1967</span>
+                                <span>Donna</span>
+                                <span>Italiana</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right: Contact Info -->
+                    <div class="text-right text-base print-header-contact">
+                        <p>Via Palazzin, 7- 37024 Negrar (VR)</p>
+                        <p>+39 3487632008</p>
+                        <p>sboni1967@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+	
+        <!-- Contenuto principale -->
+        <div id="cv" class="px-4 py-6 md:px-8 lg:px-12 print:p-4 flex-grow">
+            <!-- Esperienza Lavorativa -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                    <i class="fas fa-briefcase mr-3"></i> Esperienza Lavorativa
+                </h2>
+                
+                <div class="avoid-break">
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Assistente alla poltrona (ASO) – Tirocinio</h3>
+                            <div class="text-blue-700 font-medium">Mar. 2025 – Set. 2025</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Studio Dentistico Squaranti, Negrar di Valpolicella</div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Store manager</h3>
+                            <div class="text-blue-700 font-medium">2018 - 2023</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Simoro Sri Negozio di ottica - Verona</div>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Vendita diretta al cliente</li>
+                            <li>Gestione ordini e resi</li>
+                            <li>Chiusura e apertura cassa</li>
+                            <li>Utilizzo sistema gestionale per contabilità</li>
+                            <li>Gestione del personale</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Assistente alla poltrona</h3>
+                            <div class="text-blue-700 font-medium">Mag. 2018 - Giu. 2018</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Studio Dentistico Dott. Stefano Laus - Verona</div>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Assistenza e sterilizzazione strumenti</li>
+                            <li>Gestione ordini e contabilità</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Addetta mensa</h3>
+                            <div class="text-blue-700 font-medium">2015 - 2018</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Sodexo - Verona</div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Impiegata</h3>
+                            <div class="text-blue-700 font-medium">Gen. 2007 - Lug. 2007</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Asenauers Snc (Agenzia Grafica Pubblicitaria) - Verona</div>
+                         <ul class="list-disc pl-5 space-y-1">
+                            <li>Pagamenti scadenze</li>
+                            <li>Bonifici stipendi (cedolini)</li>
+                            <li>Gestione appuntamenti</li>
+                            <li>Organizzazione servizi fotografici</li>
+                            <li>Commissioni banca e uffici</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="avoid-break pt-4">
+                     <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Assistente alla poltrona</h3>
+                            <div class="text-blue-700 font-medium">2003 - 2007</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Studio Dentistico Mauroner, Verona – sostituzione maternità</li>
+                                <li>Studio Odontoiatrico Geraci Srl, San Giovanni Lupatoto – sostituzione maternità</li>
+                                <li>Studio Dentistico Dott. Zanini Bucella Raphael, Verona</li>
+                                <li>Studio Dentistico Dott. Stefano Laus, Verona</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Impiegata d'Ufficio</h3>
+                            <div class="text-blue-700 font-medium">Apr. 2003 - Giu. 2003</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Agenzia Girardi (Agenzia Moda) - Verona</div>
+                         <ul class="list-disc pl-5 space-y-1">
+                            <li>Centralino</li>
+                            <li>Inserimento ordini</li>
+                            <li>Accoglienza clienti</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Addetta vendita</h3>
+                            <div class="text-blue-700 font-medium">2002 - 2003</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Negozio giocattoli e cartoleria e abbigliamento De Megni Srl - Verona</div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Addetta alle vendite e Responsabile del personale</h3>
+                            <div class="text-blue-700 font-medium">1999 - 2002</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Presso GRANVISION e OTTICA ROMANI – Verona</div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Addetta vendite in negozi di ottica</h3>
+                            <div class="text-blue-700 font-medium">1990 - 1999</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Presso diversi negozi di ottica a Verona (Ottica D’Allora – Ottica Benetti – OKKIO – Ottica Fabbroni)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Istruzione e Formazione -->
+            <div class="pt-4">
+                <div class="mb-8 avoid-break">
+                    <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                        <i class="fas fa-graduation-cap mr-3"></i> Istruzione e Formazione
+                    </h2>
+                    
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Corso ASO</h3>
+                            <div class="text-blue-700 font-medium">Dicembre 2024 - Settembre 2025</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">ENAIP Veneto – Verona</div>
+                        <div class="text-gray-500 text-sm mt-1">Conseguimento dell'attestato ASO previsto a novembre 2025.</div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Corso di Impiegata Amministrativa e Contabile</h3>
+                            <div class="text-blue-700 font-medium">Gennaio 2024 – Febbraio 2024</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">ENAIP Veneto – Verona</div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Attestato di Tecnica di Vendita e Tecnica di Vendita Avanzata</h3>
+                            <div class="text-blue-700 font-medium">2000</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Milano</div>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-semibold">Licenza Media</h3>
+                            <div class="text-blue-700 font-medium">1981</div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Egidio Meneghetti (Verona)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Competenze e Interessi -->
+            <div class="pt-4">
+                <!-- Competenze Personali -->
+                <div class="mb-8 avoid-break">
+                    <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                        <i class="fas fa-cogs mr-3"></i> Competenze Personali
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <i class="fas fa-language mr-2"></i> Lingue
+                            </h3>
+                             <div class="space-y-3">
+                                <p><span class="font-medium">Lingua madre:</span> Italiano (madrelingua)</p>
+                                <div>
+                                    <p class="font-medium mb-1">Lingua inglese:</p>
+                                    <ul class="list-inside list-disc text-sm space-y-1">
+                                       <li>Ascolto: B1</li>
+                                       <li>Lettura: B1</li>
+                                       <li>Conversazione orale: B1</li>
+                                       <li>Scrittura: B1</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <i class="fas fa-laptop-code mr-2"></i> Informatiche
+                            </h3>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-blue-500 mt-1 mr-2"></i>
+                                    <span>Utilizzo base del computer e dei principali software di videoscrittura.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competenze Comunicative -->
+                <div class="mb-8 avoid-break">
+                    <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                        <i class="fas fa-comments mr-3"></i> Competenze Comunicative e Gestionali
+                    </h2>
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <p class="text-lg italic text-center">
+                            "Ottime competenze relazionali e comunicative maturate in tanti anni a contatto con il pubblico. Persona affidabile, professionale e dedicata al lavoro con buone competenze organizzative, gestione delle scadenze, propensione al problem solving e attenzione al dettaglio."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interessi e Patente -->
+                <div class="avoid-break">
+                    <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                        <i class="fas fa-heart mr-3"></i> Interessi e Altro
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <i class="fas fa-running mr-2"></i> Interessi
+                            </h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                                    <i class="fas fa-medal text-3xl text-blue-700 mb-2"></i>
+                                    <h4 class="font-semibold">Atletica (10 anni)</h4>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                                    <i class="fas fa-skiing text-3xl text-blue-700 mb-2"></i>
+                                    <h4 class="font-semibold">Sciare</h4>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                                    <i class="fas fa-bicycle text-3xl text-blue-700 mb-2"></i>
+                                    <h4 class="font-semibold">Bicicletta</h4>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                                    <i class="fas fa-hiking text-3xl text-blue-700 mb-2"></i>
+                                    <h4 class="font-semibold">Trekking</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <i class="fas fa-car mr-2"></i> Patente di guida
+                            </h3>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-blue-500 mt-1 mr-2"></i>
+                                    <span>Categoria B, automunita</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-blue-700 text-white p-4 text-center text-sm print:p-2">
+            <p>Autorizzo il trattamento dei miei dati personali ai sensi del D.Lgs. 196/2003</p>
+        </div>
+    </div>
+
+    <script>
+        // Aggiunge la data di stampa automaticamente
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('it-IT', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+
+            document.getElementById('current-date').textContent = dateStr;
+
+            // Rileva la preferenza di colore del sistema
+            const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)');
+            
+            // Funzione per applicare o rimuovere la classe 'dark'
+            function applyDarkMode(mediaQuery) {
+                if (mediaQuery.matches) {
+                    document.body.classList.add('dark');
+                } else {
+                    document.body.classList.remove('dark');
+                }
+            }
+
+            // Applica la modalità scura al caricamento
+            applyDarkMode(prefersDarkMode);
+
+            // Ascolta i cambiamenti di preferenza del sistema
+            prefersDarkMode.addEventListener('change', applyDarkMode);
+        });
+    </script>
+</body>
+</html>
